@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TPU/Graphite Bipolar Plate Percolative Engine</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-mesh"></div>
+    <div class="glass-container">
+        <header>
+            <h1>Bipolar Plate <span>SRN Digital Twin</span></h1>
+            <p>Open Access Analytical Engine via Simmons' Tunneling & Agari Models</p>
+            
+            <div class="mode-toggle">
+                <button id="btn_elec" class="active">⚡ Electrical Cond.</button>
+                <button id="btn_therm">🔥 Thermal Cond.</button>
+            </div>
+        </header>
+
+        <section class="instructions">
+            <h4><span class="icon">ℹ️</span> Computational Framework</h4>
+            <p><strong>Methodology:</strong> This digital engine predicts the macroscopic physical limits of <em>TPU/Graphite Bipolar Plate Composites</em>. It utilizes a <strong>Stochastic Resistor Network (SRN)</strong> with Quantum Tunneling constraints for electrical percolation, and the Agari-Uno empirical model for thermal phonon transport.</p>
+            <ul>
+                <li>Switch between <strong>Electrical</strong> and <strong>Thermal</strong> engines using the toggles above.</li>
+                <li>Adjust <strong>Matrix and Filler Conductivities</strong> to observe baseline dielectric shifts.</li>
+                <li>Tweak the <strong>Filler Aspect Ratio</strong> to dynamically trace the non-linear "S-curve" and shift the critical percolation threshold (V<sub>c</sub>).</li>
+            </ul>
+        </section>
+
+        <main>
+            <div class="controls-panel">
+                <h3>Material Parameters</h3>
+                
+                <div class="slider-group">
+                    <label>Matrix Cond. (TPU) <span id="val_sigm_m">1e-12</span> <span class="unit">S/cm</span></label>
+                    <input type="range" id="sigm_m" min="-14" max="-8" step="1" value="-12">
+                </div>
+                
+                <div class="slider-group">
+                    <label>Filler Cond. (Graphite) <span id="val_sigm_f">1000</span> <span class="unit">S/cm</span></label>
+                    <input type="range" id="sigm_f" min="0" max="5" step="0.5" value="3">
+                </div>
+                
+                <div class="slider-group">
+                    <label>Filler Aspect Ratio (ρ) <span id="val_aspect">50</span></label>
+                    <input type="range" id="aspect_ratio" min="1" max="250" step="5" value="50">
+                </div>
+                
+                <div class="slider-group">
+                    <label>Max Volume Fraction (%) <span id="val_v_max">25</span>%</label>
+                    <input type="range" id="v_max" min="10" max="60" step="5" value="25">
+                </div>
+                
+                <div class="info-box">
+                    <h4 id="box_title">Calculated Threshold (V<sub>c</sub>)</h4>
+                    <p id="calc_vc" class="highlight">0.05</p>
+                    <small id="box_desc">Lower threshold represents better continuous network formation, critical for >100 S/cm DOE bipolar plate targets.</small>
+                </div>
+            </div>
+            
+            <div class="chart-panel">
+                <canvas id="percolationChart"></canvas>
+            </div>
+        </main>
+        
+        <footer>
+            <p>Research tool developed for Energy Engineering SCI Publication. (Diamond Open Access)</p>
+        </footer>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
